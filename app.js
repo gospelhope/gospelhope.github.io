@@ -18,3 +18,20 @@ for(const img of document.querySelectorAll('.real-product-image')){
 // Pause/resume the company carousel, including keyboard and touch users.
 const logoMotion=document.querySelector('.logo-motion');
 if(logoMotion){const strip=logoMotion.closest('.companies');logoMotion.addEventListener('click',()=>{const paused=strip.toggleAttribute('data-paused');logoMotion.setAttribute('aria-pressed',String(paused));logoMotion.setAttribute('aria-label',paused?'Resume company logo carousel':'Pause company logo carousel');logoMotion.textContent=paused?'▶':'Ⅱ'})}
+
+// Swipeable cards on small screens.
+for (const controls of document.querySelectorAll('[data-rail-controls]')) {
+ const rail=document.getElementById(controls.dataset.railControls);
+ if(!rail)continue;
+ const prev=controls.querySelector('[data-rail-prev]'),next=controls.querySelector('[data-rail-next]'),count=controls.querySelector('.rail-count');
+ const mobile=matchMedia('(max-width:600px)');
+ const cards=()=>[...rail.querySelectorAll('.showcase-card,.project,.mini-project')].filter(c=>c.getClientRects().length);
+ const current=()=>{const items=cards(),left=rail.getBoundingClientRect().left;if(!items.length)return 0;if(rail.scrollLeft>0&&rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-3)return items.length-1;return items.reduce((best,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(items[best].getBoundingClientRect().left-left)?i:best,0)};
+ const update=()=>{const items=cards(),i=current();controls.hidden=!mobile.matches||items.length<2;count.textContent=(i+1)+' / '+items.length;prev.disabled=i===0;next.disabled=i>=items.length-1};
+ const go=delta=>{const items=cards(),i=Math.max(0,Math.min(items.length-1,current()+delta));if(!items[i])return;rail.scrollTo({left:rail.scrollLeft+items[i].getBoundingClientRect().left-rail.getBoundingClientRect().left,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));rail.addEventListener('scroll',update,{passive:true});mobile.addEventListener('change',update);addEventListener('resize',update,{passive:true});
+ if(rail.id==='work-rail')for(const filter of document.querySelectorAll('[data-filter]'))filter.addEventListener('click',()=>{rail.scrollLeft=0;update()});
+ update();
+}
+const careerMore=document.querySelector('.career-more'),careerList=document.getElementById('career-list');
+if(careerMore&&careerList){careerList.classList.add('is-compact');careerMore.hidden=false;careerMore.addEventListener('click',()=>{const open=careerList.classList.toggle('is-expanded');careerMore.setAttribute('aria-expanded',String(open));careerMore.textContent=open?'Show less ↑':'See earlier experience ↓'})}
