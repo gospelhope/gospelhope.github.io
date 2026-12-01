@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gospelhope.github.io/sitemap.xml
