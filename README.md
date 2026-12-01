@@ -36,3 +36,5 @@ The AI chip illustration supplied by the portfolio owner is bundled as `assets/a
 
 ## V3.4
 Compact, continuously moving company-logo strip with pause/resume, hover pause, and reduced-motion support. Existing image availability limitations remain.
+
+Project previews: Bark public homepage screenshot from https://www.mypresences.com/service/bark/ (external image; product context). Expense Tracker preview is an SVG recreation of the repository's Home, Header and Analytics components using sample values, not a captured live dashboard. See https://github.com/gospelhope/Expense-Tracker-Application.
